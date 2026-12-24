@@ -4,6 +4,8 @@ Aether Demo is a bilingual personal website template with an interactive 3D stud
 
 Aether Demo 是一个中英双语个人网站模板。可以在 3D 工作室探索桌面、书架和生活栏目，也可以切换到 Lite 版逐章阅读。随附的人物、项目、书目和旅行内容均为虚构示例。
 
+**Live demo · 在线演示:** <https://montaneh.github.io/personalpage-template/>
+
 ## 快速开始 · Quick start
 
 需要 Node.js 22.16 或更新版本。Requires Node.js 22.16 or later.
