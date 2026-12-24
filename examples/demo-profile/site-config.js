@@ -1,0 +1,65 @@
+// A fictional studio. Public strings can be a single value or [English, Chinese].
+const portrait = 'assets/visitor.svg', room = 'assets/room.svg';
+const life = {
+  bookshelf: {label:['Reading','读书'], intro:['Two books on the windowsill.','窗台上的两本书。'],
+    books:['tidal-atlas','small-skies'],link:['#bookshelf','Open the shelf','打开书架']},
+  travel: {label:['Travel','旅行'],intro:['Four imagined postcards.','四张想象中的明信片。'],
+    hint:['Choose a postcard to change the view.','选一张明信片，改变窗外的光。'],
+    cities:[
+      {name:['Port Sol','日港'],scene:['Western breakwater','西堤日落'],windowMood:'sunset'},
+      {name:['Frost Hill','霜丘'],scene:['Fresh snow','初雪'],windowMood:'snow'},
+      {name:['Reedbank','芦湾'],scene:['Rain on glass','雨打玻璃'],windowMood:'rain'},
+      {name:['Nova','新星城'],scene:['After midnight','午夜之后'],windowMood:'night'},
+    ]},
+  vinyl:{label:['Music','听音乐'],intro:['Three studies in time.','三个节拍练习。'],
+    tracks:[
+      {name:['Tides','潮线'],step:.4,notes:[48,55,60,62,65,60,55,53]},
+      {name:['Blue hour','蓝调时刻'],step:.5,notes:[57,60,62,67,64,60,57,52]},
+      {name:['Sunlit','日照'],step:.3,notes:[60,64,67,72,67,69,67,64]},
+    ],link:['#music','Sound Lab','声音实验室']},
+  yoga:{label:['Yoga','练瑜伽'],intro:['Pause between sketches.','画两幅速写，做一次停顿。'],
+    notes:[[['Pause','停顿'],['Listen to a breath.','听一次呼吸。']]],link:['#practice','Still Motion','静动练习']},
+  tennis:{label:['Tennis','网球'],intro:['An afternoon on clay.','红土场上的下午。'],gear:['Racket and two balls','球拍和两颗球'],
+    notes:[[['Serve','发球'],['Count the bounces.','数数弹跳的次数。']]]},
+  skiing:{label:['Skiing','滑雪'],intro:['A white hillside.','白雪覆盖的山坡。'],gear:['Skis and goggles','双板和雪镜'],
+    notes:[[['Trail','雪道'],['Follow a gentle curve.','沿缓弯滑行。']]]},
+  golf:{label:['Golf','高尔夫'],intro:['A quiet practice green.','一片安静的练习果岭。'],gear:['Putter and markers','推杆和球标'],
+    notes:[[['Distance','距离'],['Try three different lengths.','试试三种不同距离。']]]},
+  hiking:{label:['Hiking','户外徒步'],intro:['A walk to the lighthouse.','走向灯塔。'],gear:['Boots and compass','登山鞋和指南针'],
+    notes:[[['Route','路线'],['Take the north trail at low tide.','退潮时走北线。']]]},
+};
+
+export const siteConfig = {
+  demo:true,
+  brand:{
+    name:'Aether', shortName:'Aether', tagline:['A field guide to light','光的田野指南'],
+    osTitle:'Studio OS', osBootCode:'STUDIO  /  02', workspaceName:'Atelier', agentName:'Echo',
+    broadcastName:['Tide Radio','潮汐电台'],
+    columnName:['Margin notes','书页旁注'],
+    practiceName:'Still Motion', studioRealm:'Aether Studio', storagePrefix:'aether',
+    instrument:'Orbit Keys', soundTool:'Wave Garden',
+  },
+  assets:{
+    portraitFilm:portrait, portraitOriginal:'', portraitBlue:'', portraitDownload:'',
+    portraitAbout:portrait, portraitLife:portrait, coverBook:'assets/atlas.svg',
+    kitten:'assets/companion.svg', audioScript:'', audioTrack:'',
+    deskDay:room, deskNight:room, music:room, library:room,
+  },
+  copyOverrides:{
+    orbitText:['A FIELD GUIDE TO LIGHT ✦ FOLLOW THE TIDE ✧ COLLECT A SOUND ✦ DRAW A NEW CONSTELLATION ✧ EVERY WINDOW IS AN OBSERVATORY ✦',
+      '光的田野指南 ✦ 跟随潮汐 ✧ 收藏一段声音 ✦ 画下新的星座 ✧ 每扇窗都是一座天文台 ✦'],
+    orbiterBook:['A Field Guide to Light, a blue atlas with a brass sun','《光的田野指南》，绘有金色太阳的蓝色图册'],
+    bookCover:['A Field Guide to Light','光的田野指南'],playFilm:['Aether, a paper explorer','纸上探险家 Aether'],
+    packConnect:['Where do tide and sound meet?','潮汐与声音在哪里交汇？'],
+    packCollaborate:['How could we make a shared map?','我们怎样一起绘制地图？'],
+    buildFelt:['Follow the tide','循潮而行'], feelBuilt:['Chart the light','追光成图'],
+  },
+  ids:{story:'author',belief:'principles',hardware:'prism-kit',instrument:'keys',soundTool:'wave-garden',
+    manuscript:'light-atlas', notes:'sketchbook', practice:'still-motion',research:'signal-study'},
+  manuscriptFiles:{'light-atlas':['Preface','序言'],shore:['Shore','海岸'],'signal-study':['Signal','信号'],'still-motion':['Stillness','静止']},
+  noteExcerpts:{'light-atlas':undefined,'still-motion':2,shore:undefined,echoes:undefined,'signal-study':1,'prism-kit':undefined},
+  sketches:['orbit','breathing','balance','ripples','signals','keys'],
+  sequence:[60,62,65,69,72,69,65,62], life,
+  previewNames:['Aether'], editorUser:'editor', database:'demo.sqlite', serviceMeta:'site-service',
+  pagesOrigin:'https://studio.example.org',
+};

@@ -1,0 +1,57 @@
+/* Nested scrollers resolve touch-action before reaching the book. */
+.book .chapter-reading { touch-action: pan-y pinch-zoom; }
+
+.page-turn {
+  --turn-paper: var(--paper, #faf9f4);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+  contain: strict;
+  z-index: 40;
+}
+.page-turn *,
+.page-turn *::before,
+.page-turn *::after {
+  pointer-events: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+.turn-under, .turn-face, .turn-fold, .turn-print, .turn-back {
+  position: absolute;
+  inset: 0;
+}
+.turn-under, .turn-face, .turn-back { background-color: var(--turn-paper); }
+.turn-face, .turn-fold { will-change: clip-path; }
+.turn-print { overflow: clip; transform: translateZ(0); }
+.turn-back {
+  transform-origin: 0 0;
+  will-change: transform;
+  background-image:
+    linear-gradient(120deg, #fff3, transparent 48%, #8970530c),
+    repeating-linear-gradient(23deg, transparent 0 3px, #816b5705 3px 4px);
+  box-shadow: 0 1px 1px #14251f54, 0 5px 14px #13252124, 0 15px 48px #192b233d;
+}
+.turn-back .turn-print { opacity: .077; }
+.turn-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(148px, 31vmin, 460px);
+  height: 175%;
+  will-change: transform, opacity;
+  transform-origin: 0 0;
+  background: linear-gradient(to right,
+    transparent 2%, #6864510a 12%, #62553916 19%, #554b310d 27%,
+    #fff0 29%, #fff6 39%, #fffe 47.5%, #ffffffe6 49.2%,
+    #766e5940 49.96%, #14242070 50%, #16221e45 51.8%,
+    #1c26211c 59%, #22251909 74%, transparent 98%);
+}
+.page-turn[data-theme="ink"] .turn-light { mix-blend-mode: soft-light; }
+
+/* A single travelling wave remains visible through the two page faces. */
+.turn-sky { position:absolute; inset:0; }
+.turn-sky ~ :is(.turn-face,.turn-under),
+.turn-sky ~ :is(.turn-face,.turn-under) .book { background:transparent; }

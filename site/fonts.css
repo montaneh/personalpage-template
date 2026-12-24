@@ -1,0 +1,73 @@
+/* Align the typewriter capitals with the Mincho ideographs in mixed lines. */
+@font-face {
+  font-family: "Special Elite";
+  src: url("assets/SpecialElite.woff2") format("woff2");
+  font-display: swap;
+  ascent-override: 87%;
+  descent-override: 21%;
+}
+@font-face {
+  font-family: "Special Elite";
+  src: url("assets/SpecialElite-LatinExt.woff2") format("woff2");
+  font-display: swap;
+  ascent-override: 87%;
+  descent-override: 21%;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+01FC-01FF, U+0237, U+02C7, U+02DD, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+
+/* The site copy and punctuation fit in one subset. Additional characters
+   entered in search or the editor load only their own block. */
+@font-face {
+  font-family: "Huiwen Mincho";
+  src: url("assets/HuiwenMincho.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FE10-FFEF;
+}
+/* The English interface only needs the language switch and a few symbols. */
+@font-face {
+  font-family: "Huiwen Mincho";
+  src: url("assets/HuiwenMincho-UI.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+2000-2FFF, U+4E2D, U+6587;
+}
+@font-face {
+  font-family: "Huiwen Mincho Extended";
+  src: url("assets/HuiwenMincho-5000.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+5???;
+}
+@font-face {
+  font-family: "Huiwen Mincho Extended";
+  src: url("assets/HuiwenMincho-6000.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+6???;
+}
+@font-face {
+  font-family: "Huiwen Mincho Extended";
+  src: url("assets/HuiwenMincho-7000.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+7???;
+}
+@font-face {
+  font-family: "Huiwen Mincho Extended";
+  src: url("assets/HuiwenMincho-8000.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+8???;
+}
+@font-face {
+  font-family: "Huiwen Mincho Extended";
+  src: url("assets/HuiwenMincho-9000.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+9???;
+}
+@font-face {
+  font-family: "Huiwen Mincho Extended";
+  src: url("assets/HuiwenMincho-Other.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+3040-4FFF, U+A000-D7FF, U+F900-FE0F, U+FFF0-30FFF;
+}
+
+:root {
+  --font: "Special Elite", "Huiwen Mincho", "Huiwen Mincho Extended", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-synthesis: none;
+}

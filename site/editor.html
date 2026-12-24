@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>内容工作室</title>
+  <link rel="preload" href="assets/SpecialElite.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/HuiwenMincho.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=print1">
+  <link rel="stylesheet" href="editor.css?v=fields1">
+</head>
+<body>
+  <header class="editor-header">
+    <a href="index.html" class="studio-brand">m✳ <span>内容工作室</span></a>
+    <a href="index.html" target="_blank" rel="noopener">预览主页</a>
+  </header>
+  <div class="editor-shell">
+    <nav id="page-nav" aria-label="按页面编辑">
+      <div class="page-row">
+        <button type="button" disabled data-page="home" aria-haspopup="dialog">首页</button>
+        <button type="button" disabled data-page="transition" aria-haspopup="dialog">跳转页</button>
+        <button type="button" disabled data-page="about">关于我</button>
+        <button type="button" disabled data-page="mispace" aria-controls="room-nav"></button>
+        <button type="button" disabled data-page="archive">更新</button>
+        <button type="button" disabled data-page="connect" aria-haspopup="dialog">联系我</button>
+      </div>
+      <div id="room-nav" role="group" aria-label="工作空间栏目" hidden></div>
+    </nav>
+    <aside class="editor-sidebar" aria-label="内容列表">
+      <div class="sidebar-actions">
+        <button id="new-item" class="primary" type="button" disabled>新建内容</button>
+        <div class="bookshelf-actions">
+          <button id="add-book" class="secondary" type="button" disabled>添加书籍</button>
+          <button id="import-books" class="secondary" type="button" aria-haspopup="dialog" disabled>导入书单</button>
+        </div>
+        <button id="settings-button" class="secondary" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" disabled>站点信息</button>
+        <button id="proposals-button" class="secondary" type="button" disabled>审阅访客提案</button>
+      </div>
+      <div class="content-filters" role="group" aria-label="筛选内容">
+        <label>模块
+          <select id="module-filter" aria-controls="content-list" disabled>
+            <option value="all">全部模块</option>
+          </select>
+        </label>
+        <label id="section-filter-label" hidden>分类
+          <select id="section-filter" aria-controls="content-list" disabled></select>
+        </label>
+        <label>类型
+          <select id="type-filter" aria-controls="content-list" disabled>
+            <option value="all">全部类型</option>
+            <option value="venture">项目</option>
+            <option value="research">研究项目</option>
+            <option value="book">书稿 / 互动书</option>
+            <option value="chapter">章节</option>
+            <option value="article">文章</option>
+            <option value="reading">书架藏书</option>
+            <option value="world">生活与练习</option>
+            <option value="update">更新记录</option>
+          </select>
+        </label>
+        <label>搜索
+          <input id="content-search" type="search" placeholder="标题、作者、摘要或正文" aria-controls="content-list" disabled>
+        </label>
+      </div>
+      <small id="filter-summary" role="status"></small>
+      <div id="content-list"></div>
+      <button id="history-button" class="secondary" type="button" disabled>历史版本</button>
+    </aside>
+    <main class="editor-main">
+      <div class="editor-intro">
+        <div class="intro-title">
+          <h1>内容工作室</h1>
+          <button id="export-list" type="button" class="secondary" disabled>导出公开清单</button>
+        </div>
+        <p id="page-help">选择上方页面，或在左侧搜索全部内容。栏目标题和简介可在「站点信息」修改。</p>
+      </div>
+      <div id="editor-status" role="status" aria-live="polite">请通过站点的工作室地址打开此页，等待连接编辑服务。</div>
+      <small id="selection-hint" role="status"></small>
+      <form id="edit-form" hidden>
+        <section id="impact" aria-labelledby="impact-title">
+          <h2 id="impact-title">发布影响范围</h2>
+          <div id="impact-details"></div>
+        </section>
+        <div id="main-fields" class="field-stack">
+          <div data-block="routing">
+            <div class="form-grid">
+              <label>内容类型
+                <select name="type" id="item-type">
+                  <option value="venture">项目</option>
+                  <option value="research">研究项目</option>
+                  <option value="book">书稿 / 互动书</option>
+                  <option value="chapter">书的章节</option>
+                  <option value="article">文章与思考</option>
+                  <option value="reading">书架藏书</option>
+                  <option value="world">生活与练习</option>
+                  <option value="update">更新记录</option>
+                </select>
+              </label>
+              <label>显示栏目
+                <select name="category">
+                  <option value="">按内容类型</option>
+                </select>
+                <small id="now-help" hidden>本栏内容显示在「探索」页的第一部分「此刻」。</small>
+                <small id="life-help" hidden>「生活」页展示八个固定主题。在读和重读书目由书架同步，普通条目不会改写主题文案。</small>
+              </label>
+            </div>
+          </div>
+          <div data-block="kind">
+            <label id="project-kind-field" hidden>
+              <span id="project-kind-label">项目类型（可选）</span>
+              <select name="projectKind">
+                <option id="project-default" value="">不指定，保留所选栏目</option>
+                <option value="software">软件</option>
+                <option value="hardware">硬件</option>
+                <option value="venture">创业</option>
+                <option value="podcast">播客</option>
+                <option id="project-paper" value="paper">研究作品</option>
+              </select>
+              <small id="project-kind-help"></small>
+            </label>
+            <label id="also-venture-field" class="check-label" hidden>
+              <input name="alsoVenture" type="checkbox">
+              <span>同时归入「创业」<small>在「创造」的原分类与「创业」下均显示，在「全部」中只显示一次。</small></span>
+            </label>
+          </div>
+          <div data-block="interactive">
+            <label id="interactive-book-field" class="check-label" hidden>
+              <input name="interactiveBook" type="checkbox">
+              <span>我为这本书开发了交互系统<small>勾选后，书籍归入「写作」，并同时出现在「创造」。</small></span>
+            </label>
+          </div>
+          <div data-block="date">
+            <label><span id="date-label">日期</span><input type="date" name="date" required></label>
+          </div>
+          <div data-block="chapter">
+            <div id="chapter-fields" class="form-grid" hidden>
+              <label>所属书籍<select name="parent" id="parent-book"></select></label>
+              <label>章节顺序<input type="number" name="order" min="0" step="1" value="0"></label>
+            </div>
+          </div>
+          <div data-block="title">
+            <small id="edition-help" hidden>按封面填写书名和作者，中文或英文均可，两种界面共用。确认有中英两个出版版本时，在「书名」「作者」填中文版，另填英文版书名和署名。</small>
+            <div class="form-grid">
+              <label><span id="title-label">中文标题</span><input name="title" required maxlength="200"></label>
+              <label><span id="title-en-label">英文标题</span><input name="titleEn" lang="en" maxlength="200"></label>
+            </div>
+          </div>
+          <div data-block="reading">
+            <div id="reading-fields" class="form-grid" hidden>
+              <label>作者（可选）<input name="author" maxlength="200"></label>
+              <label>英文版署名（可选）<input name="authorEn" lang="en" maxlength="200"></label>
+              <label>阅读状态
+                <select name="readingStatus">
+                  <option value="" disabled>请选择阅读状态</option>
+                  <option value="reading">正在读</option>
+                  <option value="finished">已读</option>
+                  <option value="rereading">重读中</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div data-block="series">
+            <label id="writing-series-field" class="check-label" hidden>
+              <input name="writingSeries" type="checkbox" value="between-the-lines">
+              <span><span id="column-label"></span><small id="reading-note-help" hidden>这本书也会保留在书架。</small></span>
+            </label>
+          </div>
+          <div data-block="summary">
+            <div class="form-grid">
+              <label>中文摘要<textarea name="summary" rows="3"></textarea></label>
+              <label>英文摘要<textarea name="summaryEn" rows="3" lang="en"></textarea></label>
+            </div>
+          </div>
+          <div data-block="body">
+            <div class="form-grid">
+              <label>中文正文<textarea name="body" rows="9"></textarea></label>
+              <label>英文正文<textarea name="bodyEn" rows="9" lang="en"></textarea></label>
+            </div>
+          </div>
+          <div data-block="stage">
+            <div class="form-grid">
+              <label>中文阶段说明<input name="stage"></label>
+              <label>英文阶段说明<input name="stageEn" lang="en"></label>
+            </div>
+          </div>
+          <div data-block="source">
+            <label>外部链接<input name="source" type="url" placeholder="https://"></label>
+          </div>
+          <div data-block="demo">
+            <label>互动体验网址（可选）<input name="demo" type="url" placeholder="https://"></label>
+          </div>
+          <div data-block="actions">
+            <fieldset id="action-links">
+              <legend>作品操作链接（可选）</legend>
+              <small>最多 8 条。每条须填写中文标题和 HTTPS 网址。</small>
+              <div id="link-list"></div>
+              <button type="button" class="secondary" id="add-link" aria-controls="link-list">添加链接</button>
+              <template id="link-template">
+                <fieldset class="action-link">
+                  <legend></legend>
+                  <div class="form-grid">
+                    <label>中文链接标题<input name="label" required maxlength="100" pattern=".*\S.*"></label>
+                    <label>英文链接标题（可选）<input name="labelEn" lang="en" maxlength="100"></label>
+                    <label>中文网址<input name="url" type="url" required maxlength="2048" placeholder="https://"></label>
+                    <label>英文网址（可选）<input name="urlEn" type="url" lang="en" maxlength="2048" placeholder="https://"></label>
+                  </div>
+                  <button type="button" class="danger" data-remove-link>移除链接</button>
+                </fieldset>
+              </template>
+            </fieldset>
+          </div>
+          <div data-block="related">
+            <label>相关内容
+              <select name="related" multiple size="5"></select>
+              <small id="selected-relations" aria-live="polite"></small>
+              <small>按住 Command 或 Ctrl 可多选或取消。对方主动建立的关联需到对方条目取消。</small>
+            </label>
+          </div>
+          <div data-block="cover">
+            <div class="form-grid">
+              <label>上传封面图片（最大 15 MB）<input id="cover-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <label>图片地址<input name="cover" placeholder="网址或上传路径"></label>
+              <img id="cover-preview" alt="封面预览" hidden>
+            </div>
+          </div>
+          <div data-block="attachment">
+            <div class="form-grid">
+              <label>上传作品附件（最大 15 MB）<input id="attachment-upload" type="file" accept=".pdf,.mp3,.mp4,.png,.jpg,.jpeg,.webp"></label>
+              <label>附件地址<input name="attachment" placeholder="PDF、音频、视频等附件路径"></label>
+            </div>
+          </div>
+          <div data-block="history">
+            <div class="form-grid">
+              <label>中文修订说明<input name="revisionNote" maxlength="400"></label>
+              <label>英文修订说明<input name="revisionNoteEn" lang="en" maxlength="400"></label>
+            </div>
+          </div>
+        </div>
+        <details class="advanced" id="advanced-fields">
+          <summary><strong>高级设置</strong><span id="advanced-list"></span></summary>
+          <div class="field-stack" id="extra-fields"></div>
+        </details>
+        <div class="editor-actions">
+          <button type="button" id="save-draft" class="secondary">保存草稿</button>
+          <button type="submit" class="primary">发布内容</button>
+          <button type="button" id="delete-item" class="danger">删除</button>
+          <span id="draft-status"></span>
+        </div>
+      </form>
+    </main>
+  </div>
+  <dialog id="cover-dialog" aria-labelledby="cover-title">
+    <form id="cover-form" autocomplete="off">
+      <header class="dialog-header">
+        <h2 id="cover-title"></h2>
+        <button type="button" class="close-reader" aria-label="关闭文案编辑" data-cancel-cover>×</button>
+      </header>
+      <p id="cover-help"></p>
+      <div id="cover-fields" class="field-stack"></div>
+      <details class="advanced" id="cover-advanced">
+        <summary><strong>高级设置</strong><span>翻书提示、3D 与轻量版入口提示</span></summary>
+        <div class="field-stack"></div>
+      </details>
+      <p>清空某种语言的文字即可恢复该语言的默认值。发布只更新此页，其他条目的草稿不会公开。</p>
+      <footer class="editor-actions">
+        <button type="submit" class="primary">发布此页文案</button>
+        <button type="button" class="secondary" data-cancel-cover>取消</button>
+        <span id="cover-status" role="status"></span>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" autocomplete="off">
+      <header class="dialog-header">
+        <h2 id="settings-title">站点信息</h2>
+        <button type="button" class="close-reader" aria-label="关闭站点信息" data-cancel-settings>×</button>
+      </header>
+      <fieldset id="contact-fields">
+        <legend>联系方式与外部链接</legend>
+        <p>「联系我」展示邮箱和社交链接。邮箱也用于「此刻」和内容详情的讨论入口。链接请使用 HTTPS，留空可隐藏对应入口。</p>
+        <div class="form-grid">
+          <label>联系邮箱<input name="email" type="email" maxlength="254" placeholder="name@example.com" spellcheck="false"></label>
+          <label>LinkedIn<input name="linkedin" type="url" maxlength="2048" placeholder="https://" spellcheck="false"></label>
+          <label>小红书<input name="xhs" type="url" maxlength="2048" placeholder="https://" spellcheck="false"></label>
+          <label>Instagram<input name="instagram" type="url" maxlength="2048" placeholder="https://" spellcheck="false"></label>
+          <label>X<input name="x" type="url" maxlength="2048" placeholder="https://" spellcheck="false"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>章节标题与简介</legend>
+        <p id="chapter-scope">选择章节以修改页面文案。切换会保留本次修改，发布时一并保存。联系人信息在「联系我」。</p>
+        <label class="chapter-picker">选择章节<select id="settings-chapter" aria-describedby="chapter-scope"></select></label>
+        <p id="chapter-usage" hidden></p>
+        <p id="now-usage" hidden>「此刻」是「探索」页的第一部分。标题、摘要和正文在「<span data-brand="workspaceName"></span> → 探索 → 此刻」编辑。下方可改关系图，备用文案在高级设置中。</p>
+        <div class="form-grid" id="chapter-copy">
+          <label>中文标题<input name="chapterTitle" maxlength="160"></label>
+          <label>英文标题<input name="chapterTitleEn" maxlength="160" lang="en"></label>
+          <label>中文简介<textarea name="chapterIntro" rows="3" maxlength="2000"></textarea></label>
+          <label>英文简介<textarea name="chapterIntroEn" rows="3" maxlength="2000" lang="en"></textarea></label>
+        </div>
+      </fieldset>
+      <fieldset id="explore-settings" hidden>
+        <legend>探索 · 关系图</legend>
+        <div class="form-grid">
+          <label>关系图中文标题<input name="exploreTitle" maxlength="160"></label>
+          <label>关系图英文标题<input name="exploreTitleEn" maxlength="160" lang="en"></label>
+          <label>关系图中文简介<textarea name="exploreIntro" rows="3" maxlength="2000"></textarea></label>
+          <label>关系图英文简介<textarea name="exploreIntroEn" rows="3" maxlength="2000" lang="en"></textarea></label>
+        </div>
+      </fieldset>
+      <fieldset id="between-lines-settings" hidden>
+        <legend><span data-brand="columnName"></span> · 写作与创造共用</legend>
+        <div class="form-grid">
+          <label>栏目中文标题<input name="betweenLinesTitle" maxlength="160"></label>
+          <label>栏目英文标题<input name="betweenLinesTitleEn" maxlength="160" lang="en"></label>
+          <label>栏目中文简介<textarea name="betweenLinesIntro" rows="3" maxlength="2000"></textarea></label>
+          <label>栏目英文简介<textarea name="betweenLinesIntroEn" rows="3" maxlength="2000" lang="en"></textarea></label>
+        </div>
+      </fieldset>
+      <details class="advanced" id="settings-advanced">
+        <summary><strong>高级设置</strong><span data-brand="broadcastName"></span></summary>
+          <label><span data-brand="broadcastName"></span><input name="sea" type="url" maxlength="2048" placeholder="https://" spellcheck="false"></label>
+      </details>
+      <footer class="editor-actions">
+        <button type="submit" class="primary">发布站点信息</button>
+        <button type="button" class="secondary" data-cancel-settings>取消</button>
+        <span id="settings-status" role="status" aria-live="polite"></span>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <header class="dialog-header">
+      <h2 id="history-title">历史版本</h2>
+      <form method="dialog"><button class="close-reader" aria-label="关闭历史版本">×</button></form>
+    </header>
+    <p>恢复前会先备份当前版本。旧版本若没有站点信息，将只恢复内容条目。</p>
+    <div id="history-list"></div>
+  </dialog>
+  <dialog id="proposals-dialog" aria-labelledby="proposals-title">
+    <header class="dialog-header">
+      <h2 id="proposals-title">访客提案</h2>
+      <form method="dialog"><button class="close-reader" aria-label="关闭访客提案">×</button></form>
+    </header>
+    <p>提案仅在工作室可见。收录后，节奏才会成为公开版本。署名依访客提交时的选择显示。</p>
+    <p id="proposal-message" role="status" aria-live="polite"></p>
+    <div class="proposal-layout">
+      <section aria-label="提案列表">
+        <label>提案状态
+          <select id="proposal-filter">
+            <option value="pending">待审</option>
+            <option value="held">暂存</option>
+            <option value="accepted">已收录</option>
+            <option value="declined">未收录</option>
+          </select>
+        </label>
+        <div id="proposal-list"></div>
+      </section>
+      <section id="proposal-review" aria-label="审阅详情"></section>
+    </div>
+    <section class="remix-history" aria-labelledby="remix-history-title">
+      <small id="remix-impact">恢复后，<span data-brand="practiceName"></span> 节奏区会默认加载所选版本，其他公开版本仍可切换。</small>
+      <h3 id="remix-history-title">公开版本与回退</h3>
+      <label>访客默认看到的版本<select aria-describedby="remix-impact" id="remix-version"></select></label>
+      <button id="restore-remix" type="button" class="secondary">切换版本</button>
+      <div id="remix-history"></div>
+    </section>
+  </dialog>
+  <script type="module" src="editor.js?v=fields1"></script>
+</body>
+</html>

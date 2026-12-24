@@ -1,0 +1,14 @@
+{
+  "name": "studio-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "check": "node tools/check.mjs",
+    "backup": "node tools/backup.mjs"
+  }
+}

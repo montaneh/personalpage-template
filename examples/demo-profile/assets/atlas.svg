@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<rect x="12" y="5" width="578" height="787" rx="14" fill="#a78b60"/>
+<rect width="584" height="776" rx="12" fill="#193550"/>
+<path d="M31 0V776M53 28H557V748H53Z" fill="none" stroke="#ceb58a" stroke-width="3"/>
+<g font-family="Georgia,serif" text-anchor="middle" fill="#f1e4c7">
+  <text x="305" y="124" font-size="45">A FIELD GUIDE</text><text x="305" y="187" font-size="56">TO LIGHT</text>
+  <text x="305" y="709" font-size="20" letter-spacing="9">AETHER</text>
+</g>
+<g transform="translate(303 423)" stroke="#d6b475" fill="none">
+  <circle r="177"/><circle r="184"/><circle r="117"/><circle r="78" fill="#df9656"/>
+  <ellipse rx="232" ry="58" transform="rotate(-26)" stroke-width="3"/>
+  <path d="M-219 0H219M0-208V210" stroke-dasharray="4 4"/>
+  <circle cx="140" cy="-63" r="16" fill="#eadec9"/><circle cx="-150" cy="89" r="8" fill="#eadec9"/>
+</g>
+</svg>
