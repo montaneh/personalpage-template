@@ -1,0 +1,334 @@
+/* The panel is the same live surface in the CRT, a desktop window and full screen. */
+.synth-panel {
+  width:100%; height:100%; min-height:174px; container:instrument / size;
+  color:#d7e5ec; user-select:none; --brass:#f8cf93;
+  background:linear-gradient(180deg,#0209126b,transparent 34%,transparent 58%,#010a14ab),#081622 url(assets/harp-sky.webp) center/cover;
+}
+.synth-core {
+  --inset:clamp(8px,2.4cqw,42px);
+  --rail:clamp(32px,min(10cqw,16cqh),66px);
+  margin:auto; width:min(100%,1550px); height:100%;
+  display:flex; flex-direction:column; padding-inline:var(--inset);
+  font:clamp(12px,min(2.5cqw,5.8cqh),18px)/1.24 var(--term);
+}
+.synth-core:lang(zh) { font-size:clamp(14px,min(2.95cqw,6cqh),20px); }
+.os-shell .synth-panel[tabindex]:focus-visible { outline:none; }
+.synth-core button {
+  padding:0; border:0; background:none; font:inherit; color:inherit;
+  white-space:nowrap; touch-action:manipulation; user-select:none; -webkit-touch-callout:none;
+}
+.synth-core button:focus-visible { outline:2px solid var(--brass); outline-offset:-2px; }
+.instrument-bar,.instrument-foot {
+  height:var(--rail); flex:none; display:flex; align-items:center; justify-content:space-between;
+  gap:1em; color:#c6dbe4; position:relative;
+}
+.instrument-bar { border-bottom:1px solid #9eb4be42; }
+.instrument-foot { border-top:1px solid #9eb4be42; }
+.tones,.piano-octave,.melody { display:flex; align-items:center; height:100%; }
+.tones { gap:clamp(8px,2.55cqw,36px); }
+.tones button, .instrument-foot button, .instrument-bar .synth-play { height:100%; }
+.tones button { position:relative; }
+.tones [aria-pressed=true],.instrument-bar .synth-play,.instrument-foot [data-replay] { color:var(--brass); }
+.tones [aria-pressed=true]::after {
+  position:absolute; content:''; bottom:-1px; left:0; right:0; height:4px;
+  clip-path:polygon(1% 39%,18% 10%,64% 25%,100% 16%,91% 56%,17% 86%,30% 60%,0 80%);
+  background:var(--brass); box-shadow:0 -1px 6px #ffc99844;
+}
+.synth-play::before,[data-replay]::before { content:''; width:.62em; height:.74em; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); }
+.synth-play[aria-pressed=true]::before,[data-replay][aria-pressed=true]::before { clip-path:none; height:.62em; }
+.instrument-bar button:hover,.instrument-foot button:not(:disabled):hover { color:white; text-shadow:0 0 7px #e4c2908c; }
+.harp-title {
+  display:none; align-items:center; justify-content:center; gap:.44em;
+  font:400 clamp(22px,min(3.2cqw,5cqh),48px)/1.2 var(--font); color:#f8ddb0;
+  padding-top:2cqh; letter-spacing:.025em; white-space:nowrap;
+}
+.harp-title i {
+  width:4.75em; aspect-ratio:2.6;
+  background:url(assets/harp-almanac.svg) left center/200% 100% no-repeat;
+}
+.harp-title i:last-child { background-position:right center; }
+@container instrument (min-height:610px) and (min-width:850px) {
+  .synth-panel:not([data-synth]) .synth-core > .harp-title { display:flex; }
+}
+@container instrument (min-width:960px) and (min-height:360px) {
+  .synth-panel[data-synth] .instrument-bar .harp-title {
+    display:flex; padding:0; font-size:min(1.95cqw,4.8cqh,26px);
+  }
+}
+.piano-keys {
+  position:relative; isolation:isolate; flex:1; container:field / size;
+  min-height:0; touch-action:none; -webkit-touch-callout:none;
+}
+.star-chart { position:absolute; inset:0; width:100%; height:100%; color:#80b5d3; pointer-events:none; }
+.piano-keys .piano-key {
+  position:absolute; padding:0; touch-action:none; height:100%; width:12.5%;
+  left:var(--slot); top:0; transform:translateX(-50%); outline-offset:-3px;
+  --diameter:min(9.1cqw,29cqh); --planet:calc(var(--diameter) * var(--size));
+}
+.piano-key > * { pointer-events:none; }
+.piano-key.planet::before {
+  content:''; position:absolute; top:7%; bottom:23%; width:1px; left:50%;
+  background:linear-gradient(transparent,#eed4a16b 48%,#e5cea990 82%,transparent);
+  transform-origin:center;
+}
+.piano-key.planet::after {
+  content:''; position:absolute; left:50%; top:10%; width:4px; height:4px; transform:translateX(-50%) rotate(45deg);
+  border:1px solid #dcc49c9c;
+}
+.piano-key .orb {
+  display:block; position:absolute; width:var(--planet); aspect-ratio:1;
+  left:50%; top:var(--arc); transform:translate(-50%,-50%); isolation:isolate;
+  background:url(assets/harp-planets.webp) var(--tile) 50% / 1300% 100% no-repeat;
+  transition:filter .32s,scale .34s; transform-origin:0 0;
+}
+.piano-key .orb::before,.piano-key .orb::after {
+  content:''; position:absolute; border-radius:50%; inset:50% auto auto 50%;
+  width:calc(var(--diameter) * 1.14); aspect-ratio:1;
+  transform:translate(-50%,-50%); transition:opacity .5s, width .35s;
+}
+.piano-key .orb::before { border:1px solid var(--tint); opacity:.27; }
+.piano-key .orb i {
+  width:94%; aspect-ratio:1; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  background:url(assets/harp-etch.svg) center/contain no-repeat; opacity:.76;
+}
+.planet[data-key=H] .orb i { width:47%; }
+.planet[data-key=J] .orb i { width:59%; }
+.piano-key .orb::after { border:1px dashed var(--tint); opacity:0; }
+.piano-key .note {
+  display:flex; align-items:center; gap:clamp(3px,1cqh,8px); flex-direction:column;
+  position:absolute; bottom:5%; left:50%; transform:translateX(-50%);
+  color:#f4eee0; font-size:clamp(13px,min(3.3cqw,9cqh),28px); letter-spacing:.025em; line-height:1.1;
+  text-shadow:0 1px 5px #000;
+}
+.piano-key sup { position:absolute; top:0; right:-.65em; font-size:.6em; }
+.note kbd {
+  font:500 clamp(10px,min(2.4cqw,6.5cqh),16px)/1.1 var(--term); padding:.1em .42em;
+  border:1px solid #7894a766; color:#bed5e2; background:#08152277; border-radius:3px;
+}
+.piano-keys .moon { width:11.7%; z-index:1; height:31%; }
+.moon .orb { top:31%; width:max(14px,var(--planet)); }
+.moon .orb::before,.moon .orb::after { width:120%; }
+.moon .note { bottom:5%; font-size:clamp(10px,min(2.4cqw,6.1cqh),19px); color:#c5dcea; flex-direction:row; gap:.35em; }
+.moon kbd { font-size:.91em; padding:.05em .24em; }
+@media (hover:hover) {
+  .piano-key:hover .orb { scale:1.09; filter:brightness(1.12) drop-shadow(0 0 5px var(--tint)); }
+  .piano-key:hover .orb::before { opacity:.7; }
+}
+.piano-key[data-down] .orb {
+  scale:1.12; filter:brightness(1.2) drop-shadow(0 0 8px var(--tint)); transition-duration:.035s;
+}
+.piano-key[data-down] .orb::before,.piano-key[data-down] .orb::after { opacity:1; transition-duration:.04s; }
+.piano-key[data-down] .orb::after { width:calc(var(--diameter) * 1.36); }
+.moon[data-down] .orb::after { width:152%; }
+.piano-key[data-down] .note { color:var(--brass); }
+.piano-key[data-down] kbd { background:var(--brass); color:#071321; text-shadow:none; border-color:transparent; }
+.piano-key.planet[data-down]::before { background:var(--tint); box-shadow:0 0 9px var(--tint); animation:pluck .38s ease-out; }
+.piano-key.planet[data-down]::after { background:var(--tint); }
+@keyframes pluck {
+  10% { transform:rotate(3deg); }
+  24% { transform:rotate(-2deg); }
+  42% { transform:rotate(1.2deg); }
+  60% { transform:rotate(-.6deg); }
+}
+.piano-octave { margin-right:-.5em; }
+.piano-octave button,.melody [data-clear] { font:400 1.35em var(--term); width:1.65em; }
+.piano-octave button:disabled { opacity:.28; }
+.piano-octave output { min-width:2.85em; text-align:center; white-space:nowrap; }
+.piano-tip,.piano-error { font-size:.92em; }
+.touch-tip,.demo-tip,.synth-panel[data-demo] .piano-tip span { display:none; }
+.synth-panel[data-demo] .piano-tip .demo-tip { display:inline; color:var(--brass); }
+.melody { flex:1; min-width:0; gap:.75em; }
+.melody svg { width:100%; min-width:0; max-width:600px; height:90%; color:var(--brass); }
+.melody svg .current { color:white; filter:drop-shadow(0 0 4px #ffca78); }
+@container instrument (max-width:480px) {
+  .instrument-bar,.instrument-foot { gap:8px; }
+  .synth-core { font-size:clamp(11px,3.35cqw,14px); }
+  .synth-core:lang(zh) { font-size:clamp(13px,4cqw,16px); }
+  .piano-tip { font-size:.88em; }
+  .melody { gap:4px; }
+}
+@container field (max-height:300px) {
+  .planet .note { bottom:2.5%; gap:1px; }
+  .planet[data-down] .orb::after { width:calc(var(--diameter) * 1.25); }
+  .note kbd { padding-block:0; }
+}
+@container field (max-height:155px) {
+  .note kbd { padding:0 .14em; }
+  .moon .note { bottom:1%; }
+  .piano-keys .planet { --diameter:min(9cqw,22cqh); }
+}
+@media (pointer:coarse) {
+  .piano-key kbd,.pointer-tip { display:none; }
+  .touch-tip { display:inline; }
+  .synth-core { --rail:clamp(40px,10cqh,60px); }
+}
+@container field (max-aspect-ratio: 5/4) {
+  /* Turn the strings on their side on phones. Up the screen means up in pitch. */
+  .star-chart { inset:50% auto auto 50%; width:100cqh; height:100cqw; transform:translate(-50%,-50%) rotate(-90deg) scaleY(-1); }
+  .piano-keys .piano-key {
+    --diameter:min(9.5cqh,27cqw);
+    top:calc(100% - var(--slot)); transform:translateY(-50%); height:12.5%; width:100%; left:0;
+  }
+  .piano-key.planet::before {
+    width:auto; height:1px; top:50%; bottom:auto; left:22%; right:7%;
+    background:linear-gradient(90deg,transparent,#eed4a188 40%,#e5cea990 86%,transparent);
+  }
+  .piano-key.planet::after { left:auto; right:10%; top:50%; transform:translateY(-50%) rotate(45deg); }
+  .piano-key .orb { top:50%; left:calc(100% - var(--arc)); }
+  .planet .orb::before { width:calc(var(--diameter) * 1.05); }
+  .planet[data-down] .orb::after { width:calc(var(--diameter) * 1.16); }
+  .piano-key .note { bottom:auto; top:50%; left:5%; transform:translateY(-50%); font-size:clamp(16px,5cqw,24px); flex-direction:row; }
+  .piano-keys .moon { width:31%; left:69%; height:12.5%; }
+  .moon .orb { top:50%; left:71%; }
+  .moon .note { left:auto; right:48%; bottom:auto; font-size:clamp(13px,4cqw,20px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .piano-key .orb,.piano-key .orb::before,.piano-key .orb::after { transition:none; }
+  .piano-key.planet[data-down]::before { animation:none; }
+}
+[data-motion=paused] .piano-key .orb,[data-motion=paused] .piano-key .orb::before,[data-motion=paused] .piano-key .orb::after { transition:none; }
+[data-motion=paused] .piano-key.planet[data-down]::before { animation:none; }
+/* The synth is a stop on the same instrument, with an optional second row. */
+.tones,.instrument-bar .synth-play,.piano-key .note,.synth-transport,.wave-switch { font-family:var(--font); }
+.tones [data-tone=synth] { gap:.55em; }
+.tones [data-tone=synth] svg { color:var(--brass); }
+.tones [data-tone=synth]::before {
+  content:''; height:1em; width:1px; margin-right:1.4cqw; background:#dcc19a55;
+}
+.tones svg,.wave-switch svg {
+  width:1.46em; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round;
+}
+.synth-tip,
+.synth-panel[data-synth] .piano-tip :is(.pointer-tip,.touch-tip) { display:none; }
+.synth-panel[data-synth]:not([data-demo]) .synth-tip { display:inline; }
+.synth-console,.wave-switch,.synth-transport,.synth-tempo,.synth-steps {
+  display:flex; align-items:center; justify-content:space-between;
+}
+.synth-console {
+  flex:none; height:clamp(32px,13cqh,92px); gap:2.8cqw; position:relative;
+  font-size:.93em; color:#ece1ce; border-bottom:1px solid #e3c39249;
+}
+.synth-console button { height:100%; }
+.wave-switch,.synth-transport,.synth-tempo,.synth-steps { height:100%; }
+.wave-switch { gap:1.7cqw; }
+.wave-switch button { position:relative; gap:.5em; color:#c3d4da; }
+.wave-switch [aria-pressed=true],.wave-switch button:hover { color:var(--brass); }
+.wave-switch [aria-pressed=true] svg { stroke-width:2.1; }
+.synth-scope {
+  position:relative; flex:1; height:72%; color:#9ddacf; pointer-events:none;
+  background-image:linear-gradient(#b0c8c514 1px,transparent 1px),linear-gradient(90deg,#b0c8c514 1px,transparent 1px);
+  background-size:14px 14px; background-position:center;
+  mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent);
+}
+.synth-scope svg { height:100%; width:100%; fill:none; stroke:currentColor; stroke-width:1.5; }
+.synth-pitch {
+  position:absolute; right:6%; bottom:0; font:clamp(10px,1cqw,14px)/1.2 var(--term); color:#fae1bb;
+  text-shadow:0 1px 3px #000,1px 0 3px #000;
+}
+.synth-transport { gap:1.3cqw; }
+.synth-transport [data-beat] {
+  color:var(--brass); justify-content:flex-start; min-width:4.55em;
+}
+[data-beat]::before {
+  content:''; display:block; width:1.67em; aspect-ratio:1;
+  border:1px solid currentColor; border-radius:50% 53% 50% 48%;
+  background:currentColor;
+  mask:radial-gradient(closest-side,transparent 82%,#000 88% 95%,transparent 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6L18 12L9 18Z'/%3E%3C/svg%3E") center/100%;
+}
+[data-beat][aria-pressed=true]::before {
+  mask:radial-gradient(closest-side,transparent 82%,#000 88% 95%,transparent 100%),
+    linear-gradient(90deg,#000 31%,transparent 32% 68%,#000 69%) center/32% 40% no-repeat;
+}
+.synth-steps { position:relative; justify-content:center; }
+.synth-steps::before {
+  content:''; position:absolute; inset:50% 6.25% auto;
+  border-top:1px dashed #f1d29b69;
+}
+.synth-steps [data-step] {
+  position:relative; width:clamp(20px,2.6cqw,42px);
+  color:#efc588;
+}
+[data-step]::before {
+  content:''; width:.74em; aspect-ratio:1; border-radius:49% 54% 46% 51%;
+  background:#0b1924; border:1px solid #b69669;
+}
+[data-step]:nth-child(odd)::before { width:.9em; }
+[data-step][aria-pressed=true]::before {
+  background:radial-gradient(circle at 38% 36%,#ffefc4, #ddb273 62%,#75533d);
+  border-color:#ffeecc; box-shadow:inset -2px -2px #7b54338c;
+}
+[data-step][data-current]::after {
+  content:''; width:1.28em; aspect-ratio:1; border:1px solid var(--brass);
+  position:absolute; transform:rotate(45deg); box-shadow:0 0 6px #d69e5544;
+}
+[data-step][data-current][aria-pressed=true]::before { background:#fff3d7; box-shadow:0 0 7px #ffce78; }
+.synth-tempo { margin-right:-.5em; }
+.synth-tempo button { width:1.5em; font:1.32em var(--term); }
+.synth-tempo output { min-width:4.6em; text-align:center; font:1em var(--term); white-space:nowrap; }
+.synth-tempo button:disabled { opacity:.3; }
+.synth-transport button:not(:disabled):hover { color:#fff3da; }
+.synth-steps button:hover::before { border-color:white; outline:1px dotted #f0d5a4; outline-offset:2px; }
+@container instrument (max-width:940px) {
+  .synth-scope { margin-inline:2cqw; }
+  .synth-pitch { display:none; }
+  .synth-console { gap:0; font-size:clamp(12px,2cqw,16px); }
+  .synth-steps [data-step] { width:3.4cqw; }
+}
+@container instrument (max-width:680px) {
+  .synth-scope { display:none; }
+  .synth-console { font-size:clamp(11px,2.15cqw,14px); }
+  .wave-switch svg { display:none; }
+  .synth-transport [data-beat] { gap:.22em; }
+  .synth-steps [data-step] { width:3.6cqw; }
+  .synth-tempo button { width:1.2em; }
+  .synth-transport { gap:1cqw; }
+}
+@container instrument (max-width:520px) {
+  .tones { gap:2.25cqw; }
+  .tones [data-tone=synth] { gap:.25em; }
+  .tones [data-tone=synth]::before { margin-right:.5cqw; }
+  .tones [data-tone=synth] svg { width:1.1em; }
+  .synth-console { flex-direction:column; height:auto; font-size:1em; }
+  .synth-transport,.wave-switch { width:100%; height:clamp(25px,8cqh,48px); }
+  .wave-switch { justify-content:space-around; }
+  .wave-switch svg { display:block; }
+  .synth-steps { flex:1; }
+  .synth-steps [data-step] { width:12.5%; }
+}
+@container instrument (max-width:520px) and (max-height:325px) {
+  .synth-panel[data-synth] .synth-core { --rail:28px; }
+  .synth-console { font-size:11px; }
+  .synth-transport,.wave-switch { height:22px; }
+}
+@container instrument (max-width:520px) and (min-height:350px) {
+  .synth-panel[data-synth] .synth-core { --rail:clamp(40px,8cqh,52px); }
+  .synth-panel[data-synth] .synth-transport { display:grid; grid-template-columns:auto 1fr auto; height:auto; }
+  .synth-tempo { grid-column:3; }
+  .synth-scope {
+    display:block; position:absolute; height:22%; width:32%; left:29%; top:38%; margin:0;
+  }
+  .synth-transport [data-beat],.synth-tempo,.synth-transport .synth-steps { height:clamp(38px,7cqh,46px); }
+  .synth-transport .synth-steps { grid-area:2/1/3/4; }
+  .synth-tempo button { width:2em; }
+  .wave-switch { height:clamp(40px,7cqh,48px); justify-content:space-between; }
+  .synth-steps [data-step] { font-size:1.2em; }
+  .synth-transport [data-beat] { gap:.65em; }
+}
+@container instrument (max-width:380px) {
+  .tones [data-tone=synth] svg { display:none; }
+  .synth-play { gap:.25em; }
+}
+@container field (max-height:115px) {
+  .piano-key.planet .note { flex-direction:row; gap:3px; font-size:11px; }
+  .planet .note kbd { font-size:9px; }
+  .moon .note { bottom:0; }
+  .moon .orb { width:11px; }
+}
+@container instrument (max-height:205px) {
+  .synth-panel[data-synth] .synth-core { --rail:29px; }
+}
+@container field (min-aspect-ratio:5/4) and (min-width:280px) and (max-width:350px) {
+  .piano-key .note { font-size:12px; }
+  .piano-key.moon .note { font-size:10px; }
+}

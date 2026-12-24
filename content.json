@@ -1,0 +1,346 @@
+{
+  "revision": 1,
+  "sectionVersion": 2,
+  "settings": {
+    "email": "hello@example.org",
+    "chapters": {
+      "about": [
+        "About",
+        "关于我",
+        "A fictional studio",
+        "虚构工作室"
+      ],
+      "explore": [
+        "Connections",
+        "关联",
+        "Follow an idea.",
+        "跟随一个想法。"
+      ],
+      "betweenLines": [
+        "Margins",
+        "页边",
+        "Reading notes",
+        "阅读笔记"
+      ]
+    },
+    "sea": "https://example.org/sea/"
+  },
+  "items": [
+    {
+      "id": "author",
+      "type": "world",
+      "category": "about",
+      "status": "published",
+      "title": "关于 Aether",
+      "titleEn": "About Aether",
+      "summary": "我在日港经营一间虚构的海边工作室。记录潮声，绘制光线的变化。",
+      "summaryEn": "I run an imaginary studio in Port Sol. I record the tide and draw the paths of light.",
+      "body": "我在日港经营一间虚构的海边工作室。记录潮声，绘制光线的变化。",
+      "bodyEn": "I run an imaginary studio in Port Sol. I record the tide and draw the paths of light.",
+      "date": "2025-03-27",
+      "related": [
+        "principles",
+        "now"
+      ]
+    },
+    {
+      "id": "principles",
+      "type": "world",
+      "category": "about",
+      "status": "published",
+      "title": "从观察开始",
+      "titleEn": "Begin with observation",
+      "summary": "把每一个工具当作一个问题。",
+      "summaryEn": "Treat each tool as a question.",
+      "body": "把每一个工具当作一个问题。",
+      "bodyEn": "Treat each tool as a question.",
+      "date": "2025-03-26",
+      "related": [
+        "signal-study"
+      ]
+    },
+    {
+      "id": "now",
+      "type": "article",
+      "category": "now",
+      "status": "published",
+      "title": "在做一台光谱仪，也在画海图",
+      "titleEn": "Building a prism and drawing the coast",
+      "summary": "一本小册子，几段短曲。",
+      "summaryEn": "One booklet and a few short scores.",
+      "body": "制作｜为棱镜盒打磨最后一片玻璃。\n\n写作｜把海边的观测笔记编成小册子。",
+      "bodyEn": "Making｜I am polishing the last prism.\n\nWriting｜My coastal observations are becoming a small book.",
+      "date": "2025-03-25",
+      "related": [
+        "wave-garden",
+        "prism-kit",
+        "still-motion",
+        "light-atlas"
+      ]
+    },
+    {
+      "id": "wave-garden",
+      "type": "venture",
+      "category": "create",
+      "status": "published",
+      "title": "声波花园",
+      "titleEn": "Wave Garden",
+      "summary": "一个把海浪转成音符的示例工具。",
+      "summaryEn": "An example instrument that turns waves into notes.",
+      "body": "一个把海浪转成音符的示例工具。",
+      "bodyEn": "An example instrument that turns waves into notes.",
+      "date": "2025-03-24",
+      "projectKind": "software",
+      "demo": "https://example.org/play",
+      "source": "https://example.org/source",
+      "related": [
+        "signal-study",
+        "keys"
+      ]
+    },
+    {
+      "id": "prism-kit",
+      "type": "venture",
+      "category": "create",
+      "status": "published",
+      "title": "棱镜盒",
+      "titleEn": "Prism Kit",
+      "summary": "桌面光学实验盒。",
+      "summaryEn": "Optics in a box.",
+      "body": "纸板折成的结构能固定三枚小棱镜。调整它们的角度，观察墙上的光斑。",
+      "bodyEn": "A folded card holds three prisms. Turn them and watch their reflections on the wall.",
+      "date": "2025-03-23",
+      "projectKind": "hardware",
+      "alsoVenture": true,
+      "stage": "打样中",
+      "stageEn": "Prototyping",
+      "related": [
+        "light-atlas"
+      ]
+    },
+    {
+      "id": "keys",
+      "type": "venture",
+      "category": "create",
+      "status": "published",
+      "title": "轨道琴",
+      "titleEn": "Orbit Keys",
+      "summary": "一架小小的电子琴。",
+      "summaryEn": "A pocket keyboard.",
+      "body": "一架小小的电子琴。",
+      "bodyEn": "A pocket keyboard.",
+      "date": "2025-03-22",
+      "projectKind": "software"
+    },
+    {
+      "id": "light-atlas",
+      "type": "book",
+      "category": "write",
+      "status": "published",
+      "title": "光的田野指南",
+      "titleEn": "A Field Guide to Light",
+      "summary": "从第一缕晨光到夜间灯塔。",
+      "summaryEn": "From first light to the beacon after dark.",
+      "body": "从第一缕晨光到夜间灯塔。",
+      "bodyEn": "From first light to the beacon after dark.",
+      "date": "2025-03-21",
+      "stage": "书稿",
+      "stageEn": "Manuscript",
+      "related": [
+        "shore",
+        "signal-study",
+        "still-motion"
+      ]
+    },
+    {
+      "id": "sketchbook",
+      "type": "book",
+      "category": "write",
+      "status": "published",
+      "title": "研究手记",
+      "titleEn": "Field Notes",
+      "summary": "来自工作室的六张便笺。",
+      "summaryEn": "Six notes from the studio.",
+      "body": "来自工作室的六张便笺。",
+      "bodyEn": "Six notes from the studio.",
+      "date": "2025-03-20",
+      "interactiveBook": true
+    },
+    {
+      "id": "shore",
+      "type": "article",
+      "category": "write",
+      "status": "published",
+      "title": "沿岸速写",
+      "titleEn": "Along the shore",
+      "summary": "风把盐粒吹到写生本上。",
+      "summaryEn": "Salt drifts across the sketchbook.",
+      "body": "风把盐粒吹到写生本上。",
+      "bodyEn": "Salt drifts across the sketchbook.",
+      "date": "2025-03-19",
+      "related": [
+        "tidal-atlas"
+      ]
+    },
+    {
+      "id": "echoes",
+      "type": "article",
+      "category": "practice",
+      "status": "published",
+      "title": "山谷里的回声",
+      "titleEn": "Valley echoes",
+      "summary": "一次击掌产生两次回响。",
+      "summaryEn": "One clap, two echoes.",
+      "body": "一次击掌产生两次回响。",
+      "bodyEn": "One clap, two echoes.",
+      "date": "2025-03-18"
+    },
+    {
+      "id": "signal-study",
+      "type": "research",
+      "category": "research",
+      "status": "published",
+      "title": "透过棱镜看潮汐",
+      "titleEn": "A prism for the tide",
+      "summary": "如何用简单仪器记录水面反光？",
+      "summaryEn": "Can a simple instrument record reflections on water?",
+      "body": "如何用简单仪器记录水面反光？",
+      "bodyEn": "Can a simple instrument record reflections on water?",
+      "date": "2025-03-17",
+      "projectKind": "paper",
+      "links": [
+        {
+          "label": "查看示例",
+          "labelEn": "Example",
+          "url": "https://example.org/study"
+        }
+      ]
+    },
+    {
+      "id": "clouds",
+      "type": "research",
+      "category": "research",
+      "status": "published",
+      "title": "云的观测",
+      "titleEn": "Observing clouds",
+      "summary": "将云层的高度写进一段乐谱。",
+      "summaryEn": "Scoring the heights of clouds.",
+      "body": "将云层的高度写进一段乐谱。",
+      "bodyEn": "Scoring the heights of clouds.",
+      "date": "2025-03-16"
+    },
+    {
+      "id": "still-motion",
+      "type": "research",
+      "category": "practice",
+      "status": "published",
+      "title": "静动练习",
+      "titleEn": "Still Motion",
+      "summary": "用呼吸感受节拍。",
+      "summaryEn": "Finding a pulse in the breath.",
+      "body": "轻轻合上双眼。\n\n缓慢呼吸。\n\n睁开眼看窗外。",
+      "bodyEn": "Close your eyes.\n\nBreathe slowly.\n\nLook outside.",
+      "date": "2025-03-15"
+    },
+    {
+      "id": "tidal-atlas",
+      "type": "reading",
+      "category": "bookshelf",
+      "status": "published",
+      "title": "潮线图集",
+      "titleEn": "Atlas of Tides",
+      "summary": "一本虚构的海图集。",
+      "summaryEn": "An imaginary chart book.",
+      "body": "一本虚构的海图集。",
+      "bodyEn": "An imaginary chart book.",
+      "author": "岬角出版社",
+      "authorEn": "Cape Press",
+      "readingStatus": "rereading",
+      "writingSeries": "between-the-lines",
+      "cover": "assets/atlas.svg"
+    },
+    {
+      "id": "small-skies",
+      "type": "reading",
+      "category": "bookshelf",
+      "status": "published",
+      "title": "掌中天空",
+      "titleEn": "Small Skies",
+      "summary": "写给小小观星者。",
+      "summaryEn": "For young sky watchers.",
+      "body": "写给小小观星者。",
+      "bodyEn": "For young sky watchers.",
+      "author": "蓝湾社",
+      "authorEn": "Blue Bay",
+      "readingStatus": "finished"
+    },
+    {
+      "id": "dunes",
+      "type": "reading",
+      "category": "bookshelf",
+      "status": "published",
+      "title": "沙丘日记",
+      "titleEn": "Dune Journal",
+      "summary": "风留下的曲线。",
+      "summaryEn": "Curves traced by wind.",
+      "body": "风留下的曲线。",
+      "bodyEn": "Curves traced by wind.",
+      "readingStatus": "reading"
+    },
+    {
+      "id": "print",
+      "type": "article",
+      "category": "art",
+      "status": "published",
+      "title": "红日版画",
+      "titleEn": "Sunrise print",
+      "summary": "一幅双色版画。",
+      "summaryEn": "A two-colour print.",
+      "body": "一幅双色版画。",
+      "bodyEn": "A two-colour print.",
+      "date": "2025-03-11",
+      "cover": "assets/atlas.svg"
+    },
+    {
+      "id": "broadcast",
+      "type": "article",
+      "category": "music",
+      "status": "published",
+      "title": "灯塔电台",
+      "titleEn": "Beacon radio",
+      "summary": "海岸的声音。",
+      "summaryEn": "Coastal soundscapes.",
+      "body": "海岸的声音。",
+      "bodyEn": "Coastal soundscapes.",
+      "date": "2025-03-10",
+      "projectKind": "podcast",
+      "source": "https://example.org/radio"
+    },
+    {
+      "id": "walk",
+      "type": "world",
+      "category": "life",
+      "status": "published",
+      "title": "去海边",
+      "titleEn": "To the coast",
+      "summary": "从芦湾出发。",
+      "summaryEn": "Leaving Reedbank.",
+      "body": "从芦湾出发。",
+      "bodyEn": "Leaving Reedbank.",
+      "date": "2025-03-09"
+    },
+    {
+      "id": "opening",
+      "type": "update",
+      "category": "archive",
+      "status": "published",
+      "title": "工作室开放",
+      "titleEn": "Studio opens",
+      "summary": "欢迎翻阅。",
+      "summaryEn": "Welcome to the studio.",
+      "body": "欢迎翻阅。",
+      "bodyEn": "Welcome to the studio.",
+      "date": "2025-03-08"
+    }
+  ]
+}

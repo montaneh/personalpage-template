@@ -1,0 +1,167 @@
+/* A tray for writing postcards next to the ship's cloth notice board. */
+.dw {
+  --amber:#ffbf7c;
+  --ink:#342f29;
+  --rim:#889a9e59;
+  --night:#10202b;
+  --tape:linear-gradient(93deg,#dbbc92bd,#ffdfa9ce 40%,#edc798bb);
+  width:min(94vw, 930px); max-width:none; max-height:none; height:min(90dvh,610px);
+  padding:0; margin:auto; border:1px solid #a3b5b9a1; border-radius:12px;
+  color:#f8edd9; color-scheme:dark;
+  font:400 16px/1.4 var(--font); touch-action:pan-y pinch-zoom;
+  background:linear-gradient(145deg,#253847,#11232e 45%,#08151e);
+  box-shadow:inset 0 1px #ffffff3b,0 25px 85px #01070dc9;
+  overflow:hidden;
+}
+.dw[open] { display:flex; flex-direction:column; }
+.dw::backdrop { backdrop-filter:blur(5px); background:#030a13b8; }
+.dw button { padding:0; color:inherit; border:0; background:none; }
+.dw :focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.dw-head,.dw-top,.dw-sign,.dw-actions,.dw-bar {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.dw-head { flex:none; padding:9px 16px 9px 25px; border-bottom:1px solid var(--rim); }
+.dw-head h2 { display:flex; align-items:center; gap:14px; font:400 24px/1.25 var(--font); }
+.dw-head h2::before {
+  content:""; width:9px; height:9px; border-radius:50%; border:1px solid #ffe3b0;
+  background:#ffab61; box-shadow:0 0 0 3px #080d16,0 0 10px #ffb64e84;
+}
+.dw .dw-close,.dw .dw-refresh {
+  font:400 29px/1 var(--term); width:40px; height:40px;
+}
+.dw .dw-refresh { font-size:23px; }
+.dw :is(.dw-refresh,.dw-close,.dw-back,.dw-photo):hover { color:var(--amber); }
+.dw-body {
+  display:grid; flex:1; min-height:0; gap:clamp(16px,2vw,26px);
+  grid-template-columns:minmax(300px,40%) minmax(0,1fr);
+  padding:clamp(14px,2vw,26px); overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.dw-form fieldset {
+  min-width:0; padding:0; border:0; margin:0; display:grid; gap:16px;
+}
+.dw .dw-paper {
+  color:var(--ink); border-radius:1px; position:relative; min-width:0;
+  background:linear-gradient(128deg,#fff1d6,#f2dcb4 68%,#dabe92);
+  box-shadow:0 5px 7px #05070969,1px 1px 2px #2c150f;
+}
+.dw-paper::before {
+  content:""; position:absolute; inset:0; opacity:.17;
+  pointer-events:none; mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' d='M0 0h130v130H0z'/%3E%3C/svg%3E");
+}
+.dw-compose { padding:14px 20px 20px; }
+.dw-compose::after {
+  content:""; position:absolute; width:85px; height:22px; rotate:-3deg;
+  top:-10px; left:34%; background:var(--tape);
+}
+.dw-top {
+  height:49px; color:#8f4932; font-size:18px; border-bottom:1px solid #88472f6b;
+  position:relative;
+}
+.dw-preview { height:64px; width:72px; object-fit:contain; rotate:8deg; filter:drop-shadow(1px 2px 1px #301f1540); }
+.dw textarea,.dw input {
+  color:var(--ink); padding:0; border:0; border-radius:0; background:transparent;
+  width:100%; min-width:0; font:400 17px/1.6 var(--font); color-scheme:light;
+}
+.dw textarea {
+  display:block; margin:15px 0 19px; resize:none; height:8em;
+  background:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),#566b723b calc(1.6em - 1px) 1.6em);
+}
+.dw input:focus-visible,.dw textarea:focus-visible { outline:1px dashed #9b542b; outline-offset:3px; }
+.dw textarea::placeholder, .dw input::placeholder { color:#75604c; opacity:1; }
+.dw input { font-size:16px; border-bottom:1px solid #71593877; }
+.dw output { white-space:nowrap; color:#6b503e; font:12px/1.2 var(--term); }
+.dw-stickers { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; }
+.dw-stickers button {
+  display:grid; place-items:center; min-height:43px; padding:4px 3px;
+  border:1px solid transparent; border-radius:5px;
+}
+.dw-stickers img { object-fit:contain; width:100%; height:41px; filter:drop-shadow(0 2px 2px #0009); }
+.dw-stickers button:hover { background:#f6e5cc1c; }
+.dw-stickers button[aria-pressed=true] { border-color:var(--amber); background:#dbab6c2b; }
+.dw-actions button {
+  display:flex; min-height:42px; align-items:center; justify-content:center; gap:8px;
+  border-radius:3px; padding:4px 10px; font:14px/1.3 var(--term);
+}
+.dw .dw-photo { border:1px solid #bbd0d678; }
+.dw-photo img { object-fit:cover; width:32px; height:32px; }
+.dw-photo:has(img[hidden])::before { content:"+"; font-size:18px; }
+.dw .dw-send { flex:1; background:var(--amber); color:#211708; }
+.dw .dw-send:enabled:hover { background:#ffd299; color:#211708; }
+.dw-scope { color:#c4d2d7; font:13px/1.4 var(--term); }
+.dw-board {
+  display:flex; flex-direction:column; min-width:0; min-height:420px;
+  border:1px solid #80949870; border-radius:4px; box-shadow:inset 0 1px 16px #080d13b8;
+  background:
+    radial-gradient(ellipse at 90% 4%,#e5a4641a,transparent 88%),
+    repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-45deg,#ffffff05 0 1px,transparent 1px 4px), #0b1721;
+  color:#e4edf0;
+}
+.dw-bar { margin:0 14px 0 20px; min-height:44px; border-bottom:1px solid var(--rim); font:14px/1.3 var(--term); }
+.dw .dw-back,.dw .dw-remove { min-height:40px; }
+.dw-feed,.dw-detail {
+  flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:26px 22px;
+  scrollbar-width:thin;
+}
+.dw-feed {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 20px; align-content:start; align-items:start;
+}
+.dw-feed:has(.dw-empty) { align-content:center; }
+.dw-empty { grid-column:1/-1; text-align:center; color:#c3d6de; }
+.dw-empty img { width:min(55%,180px); margin:0 auto 17px; }
+.dw .dw-card {
+  display:flex; flex-direction:column; padding:20px 12px 12px; text-align:left;
+  align-items:center; justify-content:center; color:var(--ink); gap:9px;
+  font-size:16px; overflow-wrap:anywhere; line-height:1.45; min-height:130px;
+}
+.dw-card::after {
+  position:absolute; top:-4px; left:calc(50% - 6px); width:12px; height:12px;
+  content:""; border-radius:50%; box-shadow:1px 3px 2px #38140777;
+  background:radial-gradient(circle at 36% 27%,#ffe5a4,#d6673d 30%,#761c11 70%);
+}
+.dw-feed .dw-card:nth-child(odd) { rotate:-2deg; }
+.dw-feed .dw-card:nth-child(3n+2) { rotate:2.4deg; background:#e8ecde; }
+.dw-feed .dw-card:hover { box-shadow:0 0 0 2px var(--amber); }
+.dw-card small { color:#69523f; font:12px/1.25 var(--term); align-self:stretch; margin-top:auto; }
+.dw-card span { white-space:pre-wrap; align-self:stretch; }
+.dw-print { width:100%; max-height:200px; object-fit:contain; }
+.dw-art { width:68%; height:95px; object-fit:contain; rotate:5deg; }
+.dw-print + .dw-art { width:53px; height:53px; position:absolute; top:0; right:-7px; rotate:12deg; }
+.dw-detail .dw-card { font-size:18px; padding:24px; }
+.dw-detail .dw-print { max-height:none; }
+.dw .dw-remove { margin-top:12px; color:var(--amber); }
+.dw-feedback:not(:empty) {
+  background:#08141e; color:var(--amber); padding:8px 20px;
+  border-top:1px solid var(--rim); font:14px/1.4 var(--term); text-align:center;
+}
+@media(max-width:720px), (max-height:615px) {
+  .dw { height:94dvh; }
+  .dw-head { padding:4px 8px 4px 16px; }
+  .dw-head h2 { font-size:20px; }
+  .dw-form fieldset { gap:10px; }
+  .dw-top { height:37px; }
+  .dw-preview { width:54px; height:50px; }
+  .dw textarea { height:6.4em; margin:10px 0; }
+  .dw-compose { padding:12px 16px 14px; }
+  .dw-feed,.dw-detail { padding:20px 14px; gap:20px 13px; }
+}
+@media(max-width:720px) {
+  .dw { max-width:470px; }
+  .dw-body { display:block; padding:19px 13px; }
+  .dw-board { margin-top:19px; min-height:225px; }
+  .dw-feed,.dw-detail { overflow:visible; }
+  .dw-empty img { width:110px; }
+  .dw[data-detail] .dw-form { display:none; }
+  .dw[data-detail] { height:fit-content; max-height:94dvh; }
+  .dw[data-detail] .dw-board { margin:0; }
+  .dw .dw-card { font-size:15px; padding:17px 9px 10px; }
+  .dw .dw-actions button { font-size:13px; padding:5px; }
+}
+@media(max-width:370px) {
+  .dw-stickers img { height:33px; }
+  .dw .dw-actions button { font-size:12px; }
+  .dw .dw-photo { gap:3px; }
+  .dw-feed { grid-template-columns:1fr; }
+}
